@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Storage and File Sizes | Futuristic Interface</title>
+    <style>
+        :root {
+            --primary-blue: #60a5fa;
+            --secondary-blue: #93c5fd;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e40af;
+            --accent-blue: #3b82f6;
+            --purple-accent: #7c3aed;
+            --cyan-accent: #00f2fe;
+            --neon-blue: #00d4ff;
+            --dark-text: #0c4a6e;
+            --darker-blue: #1e3a8a;
+            --neon-glow: #60a5fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: var(--light-blue);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Advanced Background Effects */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(96, 165, 250, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(147, 197, 253, 0.1) 0%, transparent 50%),
+                linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%),
+                linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%);
+            background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px;
+            background-position: 0 0, 0 0, 0 0, 10px 10px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Binary Rain Effect */
+        .binary-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .binary-digit {
+            position: absolute;
+            color: var(--cyan-accent);
+            font-family: monospace;
+            font-size: 14px;
+            animation: binaryFall linear infinite;
+            opacity: 0;
+            text-shadow: 0 0 5px var(--cyan-accent);
+        }
+
+        @keyframes binaryFall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan-accent), transparent);
+            box-shadow: 0 0 10px var(--cyan-accent);
+            z-index: 999;
+            animation: scanline 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% {
+                top: 0;
+            }
+            100% {
+                top: 100vh;
+            }
+        }
+
+        /* Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+            animation: gridPulse 10s infinite alternate;
+        }
+
+        @keyframes gridPulse {
+            0% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--cyan-accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-40px) translateX(0);
+            }
+            75% {
+                transform: translateY(-20px) translateX(-10px);
+            }
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+        }
+
+        /* Circuit Board Pattern */
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, var(--cyan-accent) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, var(--cyan-accent) 2px, transparent 2px);
+            background-size: 50px 50px;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
+            animation: circuitFlow 20s infinite linear;
+        }
+
+        @keyframes circuitFlow {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        /* Data Stream Effect */
+        .data-stream {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--cyan-accent), transparent);
+            box-shadow: 0 0 10px var(--cyan-accent);
+            opacity: 0;
+            animation: dataStream 5s infinite;
+        }
+
+        @keyframes dataStream {
+            0% {
+                left: -100%;
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(10, 14, 39, 0.9);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+            border-bottom: 1px solid var(--neon-glow);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--dark-blue) 0%, var(--primary-blue) 50%, var(--purple-accent) 100%);
+            width: 80%;
+            position: relative;
+            box-shadow: 0 0 20px var(--neon-glow), 0 0 40px var(--accent-blue);
+            animation: shimmer 2s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -2px;
+            width: 4px;
+            height: 10px;
+            background: #fff;
+            box-shadow: 0 0 10px #fff, 0 0 20px var(--neon-glow);
+            animation: neonPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { 
+                box-shadow: 0 0 5px var(--neon-glow), 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow), 0 0 40px var(--accent-blue);
+            }
+            50% { 
+                box-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--neon-glow), 0 0 40px var(--neon-glow), 0 0 80px var(--accent-blue);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid var(--neon-glow);
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.3), 0 4px 6px rgba(0, 0, 0, 0.5);
+            margin-top: 6px;
+        }
+
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
+            animation: dataStream 3s linear infinite;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .nav-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--neon-glow);
+            text-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--accent-blue);
+            animation: neonPulse 2s ease-in-out infinite;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-title:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 15px var(--neon-glow), 0 0 30px var(--accent-blue);
+        }
+
+        .page-indicator {
+            color: var(--secondary-blue);
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 5px var(--neon-glow);
+            padding: 8px 16px;
+            border: 1px solid var(--neon-glow);
+            border-radius: 5px;
+            background: rgba(96, 165, 250, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .page-indicator:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* STABLE FORM CONTAINER - No hover effects, animations, transforms, or interactive movements */
+        .content-card {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--neon-glow);
+            box-shadow: 
+                0 0 20px rgba(96, 165, 250, 0.3),
+                0 0 40px rgba(59, 130, 246, 0.2),
+                inset 0 0 60px rgba(96, 165, 250, 0.05);
+            animation: fadeIn 0.5s;
+            position: relative;
+            overflow: hidden;
+            /* No transition, no transform, no hover effects */
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--accent-blue), var(--purple-accent), var(--primary-blue));
+            background-size: 400% 400%;
+            animation: hologram 10s ease infinite;
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.3;
+            /* No hover effect */
+        }
+
+        .content-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
+            animation: scanline 3s linear infinite;
+        }
+
+        @keyframes hologram {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Headings */
+        h2 {
+            color: var(--neon-glow);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 800;
+            text-shadow: 0 0 10px var(--neon-glow), 0 0 20px var(--accent-blue), 0 0 30px var(--dark-blue);
+            letter-spacing: 3px;
+            animation: neonPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-glow), transparent);
+            box-shadow: 0 0 10px var(--neon-glow);
+        }
+
+        h3 {
+            color: var(--secondary-blue);
+            font-size: 1.8rem;
+            margin: 30px 0 15px 0;
+            font-weight: 700;
+            text-shadow: 0 0 8px var(--neon-glow);
+            letter-spacing: 1px;
+            position: relative;
+            padding-left: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        h3::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--neon-glow);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        h3:hover {
+            transform: translateX(5px);
+            text-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        h4 {
+            font-weight: 600;
+            color: var(--purple-accent);
+            margin-top: 20px;
+            text-shadow: 0 0 5px var(--purple-accent);
+            letter-spacing: 1px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--light-blue);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        p:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: var(--light-blue);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        li:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+        }
+
+        li:before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        strong {
+            color: var(--neon-glow);
+            text-shadow: 0 0 5px rgba(96, 165, 250, 0.5);
+        }
+
+        /* Interactive Boxes (outside form container) */
+        .interactive-box {
+            background: rgba(30, 64, 175, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid var(--neon-glow);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+            cursor: pointer;
+        }
+
+        .interactive-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .interactive-box:hover {
+            transform: translateY(-3px) scale(1.01);
+            border-color: var(--secondary-blue);
+            box-shadow: 
+                0 0 30px rgba(96, 165, 250, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 0 30px rgba(96, 165, 250, 0.1);
+        }
+
+        .interactive-box:hover::before {
+            left: 100%;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--purple-accent) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid var(--neon-glow);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .highlight-box:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(10, 14, 39, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        table:hover {
+            box-shadow: 0 0 40px rgba(96, 165, 250, 0.4);
+            transform: scale(1.01);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        tr {
+            transition: all 0.3s;
+        }
+
+        tr:hover {
+            background: rgba(96, 165, 250, 0.2);
+            transform: scale(1.02);
+        }
+
+        tr:hover td {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.8);
+        }
+
+        /* STABLE FORM ELEMENTS - No interactive effects */
+        input[type="number"], select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(10, 14, 39, 0.9);
+            border: 2px solid var(--neon-glow);
+            border-radius: 10px;
+            color: var(--light-blue);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 10px 0;
+            /* No transition, no hover effects */
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Buttons */
+        button, .btn {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--accent-blue) 100%);
+            color: white;
+            border: 2px solid var(--neon-glow);
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 10px 5px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.3);
+        }
+
+        button::before, .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        button:hover::before, .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover, .btn:hover {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-blue) 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 0 30px rgba(96, 165, 250, 0.6),
+                0 10px 30px rgba(59, 130, 246, 0.4);
+            border-color: var(--secondary-blue);
+        }
+
+        button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .result {
+            background: linear-gradient(135deg, var(--purple-accent) 0%, var(--accent-blue) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            color: white;
+            border: 2px solid var(--neon-glow);
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.3);
+            transition: all 0.3s;
+        }
+
+        .result:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(96, 165, 250, 0.5);
+        }
+
+        .converter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .nav-controls a {
+            flex: 1;
+            max-width: 200px;
+            text-decoration: none;
+        }
+
+        .nav-controls button {
+            width: 100%;
+            margin: 0;
+        }
+
+        /* Additional Tech Effects */
+        .glow-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.6) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        }
+
+        .hex-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 50% 50%, var(--primary-blue) 0%, transparent 20%),
+                repeating-linear-gradient(0deg, transparent, transparent 19px, var(--primary-blue) 20px),
+                repeating-linear-gradient(60deg, transparent, transparent 19px, var(--primary-blue) 20px),
+                repeating-linear-gradient(120deg, transparent, transparent 19px, var(--primary-blue) 20px);
+            background-size: 100px 100px;
+            animation: gridPulse 10s ease-in-out infinite;
+        }
+
+        .digital-counter {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: var(--neon-glow);
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            padding: 10px 15px;
+            background: rgba(10, 14, 39, 0.8);
+            border: 1px solid var(--neon-glow);
+            border-radius: 5px;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+            animation: counterPulse 2s infinite;
+        }
+
+        @keyframes counterPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(96, 165, 250, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.8); }
+        }
+
+        .morphing-shape {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            animation: morph 10s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .morphing-shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .morphing-shape:nth-child(2) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        @keyframes morph {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .content-card { padding: 20px; }
+            .nav-title { font-size: 1.2rem; }
+            .converter-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="binary-rain" id="binaryRain"></div>
+    <div class="scanline"></div>
+    <div class="grid-overlay"></div>
+    <div class="particles" id="particles"></div>
+    <div class="circuit-pattern"></div>
+    <div class="hex-grid"></div>
+    <div class="glow-cursor" id="glowCursor"></div>
+    <div class="morphing-shape"></div>
+    <div class="morphing-shape"></div>
+
+    <!-- Digital Counter -->
+    <div class="digital-counter" id="counter">00101101</div>
+
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+
+    <nav>
+        <div class="nav-content">
+            <div class="nav-title">Binary Codes 6.1</div>
+            <div class="page-indicator">Page 8 of 10</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- STABLE FORM CONTAINER - No hover effects, animations, transforms, or interactive movements -->
+        <div class="content-card">
+            <div class="data-stream"></div>
+            <h2>Data Storage and File Sizes</h2>
+            
+            <h3>Understanding Bits and Bytes</h3>
+            <p>Every file on your computer, phone, or USB drive is stored as binary data. Let's understand how storage is measured:</p>
+            
+            <div class="interactive-box">
+                <table>
+                    <tr>
+                        <th>Unit</th>
+                        <th>Equals</th>
+                        <th>Binary Calculation</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Bit</strong></td>
+                        <td>One binary digit (0 or 1)</td>
+                        <td>2⁰ = 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Byte</strong></td>
+                        <td>8 bits</td>
+                        <td>2³ = 8</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Kilobyte (KB)</strong></td>
+                        <td>1,024 bytes</td>
+                        <td>2¹⁰ = 1,024</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Megabyte (MB)</strong></td>
+                        <td>1,024 KB</td>
+                        <td>2²⁰ = 1,048,576 bytes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Gigabyte (GB)</strong></td>
+                        <td>1,024 MB</td>
+                        <td>2³⁰ bytes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1 Terabyte (TB)</strong></td>
+                        <td>1,024 GB</td>
+                        <td>2⁴⁰ bytes</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Why 1024 Instead of 1000?</h3>
+            <div class="highlight-box">
+                <p><strong>Important Concept:</strong></p>
+                <p>In binary, we use powers of 2, not powers of 10!</p>
+                <p>2¹⁰ = 1,024 (not 1,000)</p>
+                <p>This is why a "1 GB" USB drive shows as 953 MB on your computer - manufacturers use 1000, but computers use 1024!</p>
+            </div>
+
+            <h3>Common File Sizes</h3>
+            <div class="interactive-box">
+                <table>
+                    <tr>
+                        <th>File Type</th>
+                        <th>Typical Size</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td>Text File (.txt)</td>
+                        <td>1-100 KB</td>
+                        <td>Essay, notes, code</td>
+                    </tr>
+                    <tr>
+                        <td>Photo (.jpg)</td>
+                        <td>2-5 MB</td>
+                        <td>Smartphone photo</td>
+                    </tr>
+                    <tr>
+                        <td>Song (.mp3)</td>
+                        <td>3-5 MB</td>
+                        <td>3-minute song</td>
+                    </tr>
+                    <tr>
+                        <td>Video (.mp4)</td>
+                        <td>100 MB - 2 GB</td>
+                        <td>10-minute HD video</td>
+                    </tr>
+                    <tr>
+                        <td>Movie</td>
+                        <td>1-4 GB</td>
+                        <td>2-hour HD movie</td>
+                    </tr>
+                    <tr>
+                        <td>Video Game</td>
+                        <td>20-100 GB</td>
+                        <td>Modern AAA game</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Interactive Storage Calculator</h3>
+            <div class="interactive-box">
+                <h4>Convert Between Storage Units</h4>
+                <div class="converter-grid">
+                    <div>
+                        <label><strong>From:</strong></label>
+                        <input type="number" id="inputValue" placeholder="Enter value" value="1">
+                        <select id="fromUnit">
+                            <option value="byte">Byte</option>
+                            <option value="kb">Kilobyte (KB)</option>
+                            <option value="mb" selected>Megabyte (MB)</option>
+                            <option value="gb">Gigabyte (GB)</option>
+                            <option value="tb">Terabyte (TB)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label><strong>To:</strong></label>
+                        <select id="toUnit">
+                            <option value="byte">Byte</option>
+                            <option value="kb">Kilobyte (KB)</option>
+                            <option value="mb">Megabyte (MB)</option>
+                            <option value="gb" selected>Gigabyte (GB)</option>
+                            <option value="tb">Terabyte (TB)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="convertStorage()">Convert</button>
+                <div id="storageResult"></div>
+            </div>
+
+            <h3>Fun Facts About Storage 💾</h3>
+            <div class="interactive-box">
+                <p><strong>How many songs can fit in 1 GB?</strong></p>
+                <p>Answer: About 200-250 songs (at 4 MB per song)</p>
+                
+                <p style="margin-top: 15px;"><strong>How many photos can fit in 16 GB?</strong></p>
+                <p>Answer: About 3,200-8,000 photos (depending on quality)</p>
+                
+                <p style="margin-top: 15px;"><strong>How much text can 1 MB hold?</strong></p>
+                <p>Answer: About 500 pages of plain text or a 200-page novel!</p>
+            </div>
+
+            <h3>How Binary Stores Different Files</h3>
+            <p>All digital files are stored as sequences of 0s and 1s:</p>
+            <ul>
+                <li><strong>Text files:</strong> Each character is stored using ASCII or Unicode codes</li>
+                <li><strong>Images:</strong> Each pixel's color is stored as binary RGB values</li>
+                <li><strong>Audio:</strong> Sound waves are sampled and converted to binary</li>
+                <li><strong>Videos:</strong> Combination of images and audio, all in binary</li>
+            </ul>
+
+            <div class="nav-controls">
+                <a href="7.html"><button>← Previous</button></a>
+                <a href="9.html"><button>Next: Applications →</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function convertStorage() {
+            const value = parseFloat(document.getElementById('inputValue').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+            
+            if (isNaN(value)) {
+                document.getElementById('storageResult').innerHTML = '<div class="result">Please enter a valid number!</div>';
+                return;
+            }
+
+            // Convert to bytes first
+            const multipliers = {
+                byte: 1,
+                kb: 1024,
+                mb: 1024 * 1024,
+                gb: 1024 * 1024 * 1024,
+                tb: 1024 * 1024 * 1024 * 1024
+            };
+
+            const bytes = value * multipliers[fromUnit];
+            const result = bytes / multipliers[toUnit];
+
+            const unitNames = {
+                byte: 'Bytes',
+                kb: 'KB',
+                mb: 'MB',
+                gb: 'GB',
+                tb: 'TB'
+            };
+
+            let output = `<div class="result">`;
+            output += `<p><strong>${value} ${unitNames[fromUnit]} = ${result.toFixed(2)} ${unitNames[toUnit]}</strong></p>`;
+            output += `<p style="font-size: 0.9rem; margin-top: 10px;">In bytes: ${bytes.toLocaleString()} bytes</p>`;
+            output += `</div>`;
+
+            document.getElementById('storageResult').innerHTML = output;
+        }
+
+        // Create binary rain effect
+        function createBinaryRain() {
+            const container = document.getElementById('binaryRain');
+            const digits = ['0', '1'];
+            
+            for (let i = 0; i < 50; i++) {
+                const digit = document.createElement('div');
+                digit.className = 'binary-digit';
+                digit.textContent = digits[Math.floor(Math.random() * digits.length)];
+                digit.style.left = `${Math.random() * 100}%`;
+                digit.style.animationDuration = `${Math.random() * 5 + 3}s`;
+                digit.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(digit);
+            }
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        // Animate Digital Counter
+        function animateCounter() {
+            const counter = document.getElementById('counter');
+            const binaryDigits = ['0', '1'];
+            let currentValue = counter.textContent;
+            
+            setInterval(() => {
+                let newValue = '';
+                for (let i = 0; i < 8; i++) {
+                    newValue += binaryDigits[Math.floor(Math.random() * 2)];
+                }
+                counter.textContent = newValue;
+            }, 100);
+        }
+
+        // Cursor Glow Effect
+        const glowCursor = document.getElementById('glowCursor');
+        document.addEventListener('mousemove', (e) => {
+            glowCursor.style.left = `${e.clientX - 10}px`;
+            glowCursor.style.top = `${e.clientY - 10}px`;
+        });
+
+        // Ripple Effect on Click (excluding content-card)
+        document.addEventListener('click', (e) => {
+            // Don't create ripple if clicking inside content-card
+            if (e.target.closest('.content-card')) return;
+            
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.border = '2px solid #60a5fa';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.animation = 'rippleExpand 1s ease-out';
+            ripple.style.zIndex = '9998';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 1000);
+        });
+
+        // Ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rippleExpand {
+                to {
+                    width: 100px;
+                    height: 100px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 3D Card tilt effect (excluding content-card)
+        const interactiveElements = document.querySelectorAll('.interactive-box, button, .nav-title, .page-indicator, table, h3, .highlight-box, .result');
+        interactiveElements.forEach(element => {
+            element.addEventListener('mousemove', (e) => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+
+        // Glitch effect on title
+        const title = document.querySelector('h2');
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'neonPulse 3s ease-in-out infinite, glitch 0.3s ease';
+                }, 10);
+            }
+        }, 3000);
+
+        // Initialize effects when page loads
+        window.addEventListener('load', () => {
+            createBinaryRain();
+            createParticles();
+            animateCounter();
+        });
+    </script>
+</body>
+</html>

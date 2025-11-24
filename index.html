@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Codes - Futuristic Tech Interface</title>
+    <style>
+        :root {
+            --primary-blue: #60a5fa;
+            --light-blue: #93c5fd;
+            --pale-blue: #dbeafe;
+            --dark-blue: #1e40af;
+            --medium-blue: #3b82f6;
+            --purple-blue: #7c3aed;
+            --electric-blue: #00f3ff;
+            --dark-bg: #020817;
+            --grid-color: rgba(96, 165, 250, 0.1);
+            --glow-intensity: 0.8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--primary-blue);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        /* Advanced Circuit Board Background */
+        .circuit-board {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, transparent 49%, var(--grid-color) 49%, var(--grid-color) 51%, transparent 51%),
+                linear-gradient(0deg, transparent 49%, var(--grid-color) 49%, var(--grid-color) 51%, transparent 51%);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        /* Hexagonal Pattern Overlay */
+        .hex-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(30deg, transparent 40%, rgba(96, 165, 250, 0.3) 40%, rgba(96, 165, 250, 0.3) 60%, transparent 60%),
+                linear-gradient(-30deg, transparent 40%, rgba(96, 165, 250, 0.3) 40%, rgba(96, 165, 250, 0.3) 60%, transparent 60%);
+            background-size: 60px 100px;
+            animation: hexMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes hexMove {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 60px 100px, -60px 100px; }
+        }
+
+        /* Advanced Holographic Gradient Overlay */
+        .holo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(96, 165, 250, 0.1) 0%, 
+                rgba(147, 197, 253, 0.05) 25%,
+                rgba(124, 58, 237, 0.1) 50%,
+                rgba(59, 130, 246, 0.05) 75%,
+                rgba(96, 165, 250, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: hologramShift 15s ease infinite;
+            pointer-events: none;
+            z-index: 3;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes hologramShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Scanline Effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            box-shadow: 0 0 20px var(--primary-blue);
+            animation: scanline 4s linear infinite;
+            z-index: 99;
+            pointer-events: none;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        /* Binary Rain Effect */
+        .binary-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 4;
+        }
+
+        .binary-text {
+            position: absolute;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-blue);
+            font-weight: bold;
+            animation: binaryRain linear infinite;
+            text-shadow: 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue);
+            will-change: transform;
+        }
+
+        @keyframes binaryRain {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Circuit Patterns */
+        .circuit-patterns {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, var(--primary-blue) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, var(--medium-blue) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, var(--purple-blue) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            animation: circuitPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes circuitPulse {
+            0%, 100% { opacity: 0.15; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle 15s linear infinite;
+            z-index: 0;
+            box-shadow: 0 0 20px var(--primary-blue);
+            will-change: transform, opacity;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Mouse Follower Glow */
+        .cursor-glow {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            transition: transform 0.2s ease-out;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Digital Counter */
+        .digital-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            text-shadow: 0 0 10px var(--primary-blue);
+            z-index: 100;
+            padding: 10px 20px;
+            background: rgba(12, 74, 110, 0.3);
+            border: 1px solid var(--primary-blue);
+            border-radius: 5px;
+            backdrop-filter: blur(10px);
+            animation: counterPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes counterPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(96, 165, 250, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(96, 165, 250, 0.8); }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Landing Section */
+        .landing {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInUp 1s ease;
+            position: relative;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Title with Advanced Effects */
+        h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple-blue) 50%, var(--medium-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: neonGlow 3s ease-in-out infinite, float 3s ease-in-out infinite, gradientFlow 8s ease infinite;
+            font-weight: 900;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 0 40px rgba(96, 165, 250, var(--glow-intensity))) drop-shadow(0 0 80px rgba(124, 58, 237, 0.5));
+            position: relative;
+            text-transform: uppercase;
+            will-change: filter, transform;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        h1::before {
+            content: '01001000 01000101 01001100 01001100 01001111';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            opacity: 0.5;
+            animation: binaryPulse 2s ease-in-out infinite, dataStream 10s linear infinite;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--primary-blue);
+            width: max-content;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            box-shadow: 0 0 20px var(--primary-blue);
+            animation: lineGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes lineGlow {
+            0%, 100% { opacity: 0.5; transform: scaleX(0.8); }
+            50% { opacity: 1; transform: scaleX(1); }
+        }
+
+        @keyframes neonGlow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 40px rgba(96, 165, 250, var(--glow-intensity))) 
+                        drop-shadow(0 0 80px rgba(124, 58, 237, 0.5))
+                        brightness(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 60px rgba(96, 165, 250, 1)) 
+                        drop-shadow(0 0 120px rgba(124, 58, 237, 0.8))
+                        brightness(1.3);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg); }
+        }
+
+        @keyframes binaryPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes dataStream {
+            0% { transform: translateX(-50%) translateY(0); }
+            100% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Subtitle with Typewriter Effect */
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--light-blue);
+            margin-bottom: 50px;
+            font-weight: 700;
+            animation: fadeIn 1.5s ease, typewriter 4s steps(44) 1s both;
+            text-shadow: 0 0 20px rgba(147, 197, 253, 0.6), 0 2px 10px rgba(30, 58, 138, 0.4);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--primary-blue);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        /* Team Info Card - STABLE FORM CONTAINER */
+        .team-info {
+            background: rgba(12, 74, 110, 0.2);
+            padding: 40px;
+            border-radius: 25px;
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 2px solid var(--primary-blue);
+            margin-bottom: 50px;
+            box-shadow: 
+                0 0 60px rgba(96, 165, 250, 0.4),
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 60px rgba(96, 165, 250, 0.1);
+            max-width: 700px;
+            animation: scaleIn 0.8s ease, borderGlow 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            will-change: transform, box-shadow;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { 
+                border-color: var(--primary-blue);
+                box-shadow: 0 0 60px rgba(96, 165, 250, 0.4),
+                            0 20px 60px rgba(0, 0, 0, 0.6),
+                            inset 0 0 60px rgba(96, 165, 250, 0.1);
+            }
+            50% { 
+                border-color: var(--purple-blue);
+                box-shadow: 0 0 80px rgba(124, 58, 237, 0.6),
+                            0 20px 60px rgba(0, 0, 0, 0.6),
+                            inset 0 0 80px rgba(124, 58, 237, 0.2);
+            }
+        }
+
+        /* Animated corner accents */
+        .team-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border-top: 3px solid var(--primary-blue);
+            border-left: 3px solid var(--primary-blue);
+            animation: cornerPulse 2s ease-in-out infinite;
+        }
+
+        .team-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            border-bottom: 3px solid var(--primary-blue);
+            border-right: 3px solid var(--primary-blue);
+            animation: cornerPulse 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes cornerPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Holographic rotating background */
+        .holo-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(96, 165, 250, 0.1),
+                rgba(124, 58, 237, 0.1),
+                rgba(59, 130, 246, 0.1),
+                rgba(96, 165, 250, 0.1)
+            );
+            transform: translate(-50%, -50%);
+            animation: holoRotate 10s linear infinite;
+            border-radius: 50%;
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        @keyframes holoRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        /* Team Members - Interactive Elements */
+        .team-members {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .member {
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.8) 0%, rgba(59, 130, 246, 0.8) 100%);
+            padding: 18px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 5px 20px rgba(59, 130, 246, 0.4),
+                0 0 40px rgba(96, 165, 250, 0.2);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            backdrop-filter: blur(10px);
+            will-change: transform;
+            cursor: pointer;
+        }
+
+        /* Glitch effect on hover */
+        .member::before {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            color: var(--primary-blue);
+            animation: glitch 0.3s infinite;
+            animation-play-state: paused;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        .member:hover::before {
+            animation-play-state: running;
+            opacity: 0.7;
+        }
+
+        /* Ripple effect */
+        .member::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s, opacity 0.6s;
+            opacity: 0;
+        }
+
+        .member:hover::after {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+        }
+
+        .member:hover {
+            transform: translateY(-8px) scale(1.15) rotateY(10deg) rotateX(-5deg);
+            box-shadow: 
+                0 15px 40px rgba(59, 130, 246, 0.8),
+                0 0 60px rgba(96, 165, 250, 0.6);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.9) 0%, rgba(124, 58, 237, 0.9) 100%);
+            border-color: var(--primary-blue);
+        }
+
+        .member:active {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        /* Start Button - Interactive Element */
+        .start-btn {
+            background: linear-gradient(135deg, var(--purple-blue) 0%, #a78bfa 100%);
+            color: white;
+            border: 2px solid #a78bfa;
+            padding: 25px 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 10px 35px rgba(124, 58, 237, 0.6),
+                0 0 60px rgba(167, 139, 250, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            animation: btnPulse 2s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            will-change: transform, box-shadow;
+        }
+
+        /* Animated shine effect */
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Particles on button */
+        .start-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 10px 10px;
+            opacity: 0;
+            animation: particleMove 2s linear infinite;
+        }
+
+        @keyframes particleMove {
+            0% { opacity: 0; background-position: 0 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; background-position: 10px 10px; }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% {
+                box-shadow: 0 10px 35px rgba(124, 58, 237, 0.6),
+                            0 0 60px rgba(167, 139, 250, 0.4),
+                            inset 0 0 20px rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(124, 58, 237, 0.9),
+                            0 0 100px rgba(167, 139, 250, 0.7),
+                            inset 0 0 30px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .start-btn:hover {
+            transform: scale(1.2) translateY(-5px) rotateX(-10deg);
+            box-shadow: 
+                0 20px 60px rgba(124, 58, 237, 0.9),
+                0 0 120px rgba(167, 139, 250, 0.8),
+                inset 0 0 40px rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, #a78bfa 0%, var(--purple-blue) 100%);
+        }
+
+        .start-btn:active {
+            transform: scale(1.1) translateY(-2px);
+        }
+
+        /* Section Headings */
+        h3 {
+            color: var(--light-blue);
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 20px rgba(147, 197, 253, 0.6);
+            animation: textGlow 3s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 20px rgba(147, 197, 253, 0.6); }
+            50% { text-shadow: 0 0 40px rgba(147, 197, 253, 1), 0 0 60px rgba(96, 165, 250, 0.8); }
+        }
+
+        /* Data Stream Visualization */
+        .data-stream {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 300px;
+            height: 100px;
+            background: rgba(12, 74, 110, 0.3);
+            border: 1px solid var(--primary-blue);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+
+        .data-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-blue);
+            box-shadow: 0 0 10px var(--primary-blue);
+            animation: dataFlow 3s linear infinite;
+        }
+
+        @keyframes dataFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Terminal Window */
+        .terminal {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 400px;
+            height: 200px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--primary-blue);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.6);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+        }
+
+        .terminal-header {
+            background: rgba(12, 74, 110, 0.5);
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--primary-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-content {
+            padding: 15px;
+            height: calc(100% - 40px);
+            overflow-y: auto;
+        }
+
+        .terminal-line {
+            margin-bottom: 5px;
+            animation: terminalTyping 0.5s ease-out;
+        }
+
+        @keyframes terminalTyping {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(96, 165, 250, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(96, 165, 250, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 5;
+            animation: gridPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { 
+                font-size: 3rem; 
+                letter-spacing: -1px;
+            }
+            h1::before {
+                font-size: 0.6rem;
+                top: -35px;
+            }
+            .subtitle { 
+                font-size: 1.3rem;
+                white-space: normal;
+                border-right: none;
+                animation: fadeIn 1.5s ease;
+            }
+            .team-members { flex-direction: column; }
+            .team-info { 
+                padding: 25px;
+                transform: none !important;
+            }
+            .team-info:hover {
+                transform: translateY(-5px) !important;
+            }
+            .start-btn {
+                padding: 20px 45px;
+                font-size: 1.3rem;
+            }
+            .member:hover {
+                transform: translateY(-5px) scale(1.05) !important;
+            }
+            .cursor-glow {
+                display: none;
+            }
+            .terminal, .data-stream {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="circuit-board"></div>
+    <div class="circuit-patterns"></div>
+    <div class="hex-pattern"></div>
+    <div class="holo-overlay"></div>
+    <div class="grid-overlay"></div>
+    <div class="scanline"></div>
+    <div class="binary-bg" id="binaryBg"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="digital-counter" id="counter">SYS: ONLINE | TIME: <span id="time">00:00:00</span></div>
+    
+    <!-- Data Stream Visualization -->
+    <div class="data-stream">
+        <div class="data-line"></div>
+    </div>
+    
+    <!-- Terminal Window -->
+    <div class="terminal">
+        <div class="terminal-header">
+            <span>SYSTEM TERMINAL</span>
+            <span>ACTIVE</span>
+        </div>
+        <div class="terminal-content" id="terminalContent">
+            <div class="terminal-line">> Initializing system...</div>
+            <div class="terminal-line">> Loading binary protocols...</div>
+            <div class="terminal-line">> Establishing secure connection...</div>
+            <div class="terminal-line">> System ready.</div>
+            <div class="terminal-line">> Welcome to Binary Codes Interface.</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="landing">
+            <h1>Binary Codes</h1>
+            <p class="subtitle">Mathematics in the Modern World - Topic 6.1</p>
+            
+            <div class="team-info">
+                <div class="holo-circle"></div>
+                <h3>Presented by:</h3>
+                <div class="team-members">
+                    <div class="member" data-text="👤 Vila">👤 Vila</div>
+                    <div class="member" data-text="👤 David">👤 David</div>
+                    <div class="member" data-text="👤 Mallo">👤 Mallo</div>
+                    <div class="member" data-text="👤 Casay">👤 Casay</div>
+                </div>
+            </div>
+
+            <a href="2.html" class="start-btn">Start Presentation →</a>
+        </div>
+    </div>
+
+    <script>
+        // Binary rain effect
+        function createBinaryRain() {
+            const bg = document.getElementById('binaryBg');
+            for (let i = 0; i < 60; i++) {
+                const span = document.createElement('span');
+                span.className = 'binary-text';
+                span.textContent = Math.random() > 0.5 ? '1' : '0';
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDuration = (Math.random() * 5 + 4) + 's';
+                span.style.animationDelay = Math.random() * 3 + 's';
+                span.style.fontSize = (Math.random() * 30 + 18) + 'px';
+                bg.appendChild(span);
+            }
+        }
+
+        // Floating particles
+        function createParticles() {
+            for (let i = 0; i < 25; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                const size = Math.random() * 10 + 5;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                document.body.appendChild(particle);
+            }
+        }
+
+        // Mouse follower glow effect
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0, mouseY = 0;
+        let glowX = 0, glowY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateGlow() {
+            glowX += (mouseX - glowX) * 0.1;
+            glowY += (mouseY - glowY) * 0.1;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(animateGlow);
+        }
+
+        // Digital clock
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Ripple click effect
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.border = '2px solid var(--primary-blue)';
+            ripple.style.boxShadow = '0 0 20px var(--primary-blue)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.zIndex = '9999';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            document.body.appendChild(ripple);
+
+            ripple.animate([
+                { width: '0', height: '0', opacity: 1 },
+                { width: '100px', height: '100px', opacity: 0 }
+            ], {
+                duration: 800,
+                easing: 'ease-out'
+            }).onfinish = () => ripple.remove();
+        });
+
+        // 3D tilt effect on team-info
+        const teamInfo = document.querySelector('.team-info');
+        teamInfo.addEventListener('mousemove', (e) => {
+            const rect = teamInfo.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            teamInfo.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        teamInfo.addEventListener('mouseleave', () => {
+            teamInfo.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+
+        // Magnetic effect to members
+        const members = document.querySelectorAll('.member');
+        members.forEach(member => {
+            member.addEventListener('mousemove', (e) => {
+                const rect = member.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const distance = Math.sqrt(x * x + y * y);
+                const maxDistance = 100;
+                
+                if (distance < maxDistance) {
+                    const force = (maxDistance - distance) / maxDistance;
+                    member.style.transform = `translateY(-8px) scale(1.15) rotateY(10deg) rotateX(-5deg) translate(${x * force * 0.2}px, ${y * force * 0.2}px)`;
+                }
+            });
+
+            member.addEventListener('mouseleave', () => {
+                member.style.transform = '';
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.binary-text');
+            parallaxElements.forEach((el, index) => {
+                const speed = 0.5 + (index % 3) * 0.2;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add glitch effect randomly to title
+        const title = document.querySelector('h1');
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = '';
+                }, 100);
+            }
+        }, 3000);
+
+        // Terminal typing effect
+        const terminalContent = document.getElementById('terminalContent');
+        const terminalLines = [
+            "> System diagnostics running...",
+            "> All systems operational.",
+            "> Binary encoding active.",
+            "> Ready for presentation."
+        ];
+        
+        let lineIndex = 0;
+        function addTerminalLine() {
+            if (lineIndex < terminalLines.length) {
+                const line = document.createElement('div');
+                line.className = 'terminal-line';
+                line.textContent = terminalLines[lineIndex];
+                terminalContent.appendChild(line);
+                terminalContent.scrollTop = terminalContent.scrollHeight;
+                lineIndex++;
+                setTimeout(addTerminalLine, 1500);
+            }
+        }
+        
+        // Initialize everything
+        createBinaryRain();
+        createParticles();
+        animateGlow();
+        updateClock();
+        setInterval(updateClock, 1000);
+        setTimeout(addTerminalLine, 2000);
+    </script>
+</body>
+</html>
